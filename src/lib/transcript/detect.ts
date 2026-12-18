@@ -183,6 +183,7 @@ const NAME_BLOCKLIST = new Set([
 const NAME_LEADING_WORDS = new Set([
   "actually",
   "hello",
+  "hey",
   "hi",
   "no",
   "okay",
@@ -259,7 +260,7 @@ function spansFromNames(text: string): RedactionSpan[] {
     let charStart = span.charStart;
     let words = original.split(/\s+/);
 
-    while (words.length > 2 && NAME_LEADING_WORDS.has(words[0].toLowerCase())) {
+    while (words.length > 1 && NAME_LEADING_WORDS.has(words[0].toLowerCase())) {
       const leading = original.match(/^\S+\s+/)?.[0];
       if (!leading) break;
       original = original.slice(leading.length);
@@ -270,7 +271,6 @@ function spansFromNames(text: string): RedactionSpan[] {
     const normalized = original.toLowerCase();
     const lastWord = words.at(-1)?.toLowerCase() ?? "";
     if (
-      words.length < 2 ||
       NAME_BLOCKLIST.has(normalized) ||
       NON_PERSON_SUFFIXES.has(lastWord)
     ) {

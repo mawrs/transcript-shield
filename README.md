@@ -52,6 +52,19 @@ src/
 
 It's a standard Next.js app and deploys anywhere Next.js runs (Vercel, Netlify, a Node server, Docker).
 
+## Customizing redaction, rules, and the dictionary
+
+See [docs/CUSTOMIZING.md](./docs/CUSTOMIZING.md) for how detection works and how to add PII types, tune name detection, write rules, change the starter dictionary, support new file formats, and rebrand.
+
+## Known limitations
+
+- Detection is pattern-based and tuned for English and US formats (phone numbers, SSNs, street addresses).
+- Name detection is heuristic. It can miss single-word names or flag capitalized phrases. Review every transcript before sharing.
+- Fillers and hedges aren't detected automatically; mark them by highlighting text in the editor.
+- Data lives in one browser. Clearing site data deletes it, and there's no sync between devices.
+
+Transcript Shield reduces the work of de-identifying transcripts but is not a compliance guarantee (HIPAA, GDPR, etc.).
+
 ## Building on top of it
 
 This project intentionally ships without auth, billing, or a landing page so it stays easy to fork. If you're turning it into a product:

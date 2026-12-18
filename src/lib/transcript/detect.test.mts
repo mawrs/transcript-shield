@@ -10,6 +10,7 @@ const {
   piiPlaceholder,
   resolvePiiKind,
   safePiiReplacement,
+  scrubDetectedPii,
 } = await import(detectModule);
 
 function detected(type: string, content: string): RedactionSpan[] {
@@ -36,6 +37,20 @@ test("detects likely person names and trims sentence-leading discourse", () => {
   assert.deepEqual(
     names.map((span) => span.original),
     ["Marcus Chen", "Dana Ruiz"],
+  );
+});
+
+test("keeps greetings out of two-word name matches", () => {
+  const content = "Hi John, thanks. Hey Priya Patel, welcome.";
+  const names = detected("pii", content).filter((span) => span.kind === "name");
+
+  assert.deepEqual(
+    names.map((span) => span.original),
+    ["John", "Priya Patel"],
+  );
+  assert.equal(
+    scrubDetectedPii("Hi John, thanks."),
+    "Hi [name], thanks.",
   );
 });
 
