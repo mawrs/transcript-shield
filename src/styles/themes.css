@@ -1,0 +1,156 @@
+/* =============================================================================
+ * THEMES · Light mode semantic aliases (Transcript Shield)
+ * =============================================================================
+ * Maps Figma theme tokens → primitives. Fonts wired separately.
+ * ============================================================================= */
+@theme {
+  /* color / background ---------------------------------------------------- */
+  --color-background-white: var(--color-white);
+  --color-background-black: var(--color-black);
+  --color-background-extra-light: var(--color-gray-off-white);
+  --color-background-light: var(--color-gray-mist);
+  --color-background-brand-soft: var(--color-primary-periwinkle);
+  --color-background-brand: var(--color-primary-indigo);
+  --color-background-brand-hover: var(--color-primary-violet);
+  --color-background-success: var(--color-green-50);
+  --color-background-danger: var(--color-red-50);
+  --color-background-warning: var(--color-yellow-50);
+  --color-background-meaning: var(--color-blue-50);
+  --color-background-dark: var(--color-gray-midnight);
+
+  /* Compatibility aliases (existing Shield utilities) --------------------- */
+  --color-background-soft: var(--color-background-light);
+  --color-background-success-soft: var(--color-background-success);
+  --color-background-danger-soft: var(--color-background-danger);
+  --color-background-warning-soft: var(--color-background-warning);
+
+  /* color / text ---------------------------------------------------------- */
+  --color-text-white: var(--color-white);
+  --color-text-black: var(--color-black);
+  --color-text-primary: var(--color-gray-midnight);
+  --color-text-secondary: var(--color-gray-slate);
+  --color-text-tertiary: var(--color-gray-smoke);
+  --color-text-brand: var(--color-primary-indigo);
+  --color-text-success: var(--color-green-900);
+  --color-text-success-strong: #004f3b;
+  --color-text-danger: var(--color-red-600);
+  --color-text-danger-strong: #8b0836;
+  --color-text-warning: var(--color-yellow-900);
+  --color-text-meaning: var(--color-blue-600);
+
+  /* Compatibility aliases -------------------------------------------------
+   * Use text-text-* utilities for color (from --color-text-*).
+   * Do NOT add --color-body / --color-heading — those steal Tailwind's
+   * text-body / text-heading font-size utilities from --text-*.
+   * ------------------------------------------------------------------- */
+  --color-text-heading: var(--color-text-primary);
+  --color-text-body: var(--color-text-secondary);
+  --color-text-body-subtle: var(--color-text-tertiary);
+
+  /* color / stroke -------------------------------------------------------- */
+  --color-stroke-dark: var(--color-gray-midnight);
+  --color-stroke-light: var(--color-gray-frost);
+  --color-stroke-success: var(--color-green-600);
+  --color-stroke-success-subtle: #a4f4cf;
+  --color-stroke-danger: var(--color-red-600);
+  --color-stroke-danger-subtle: #ffccd3;
+  --color-stroke-warning: var(--color-yellow-600);
+  --color-stroke-warning-subtle: var(--color-yellow-150);
+  --color-stroke-meaning: var(--color-blue-600);
+  --color-stroke-brand: var(--color-primary-indigo);
+
+  /* Compatibility aliases ------------------------------------------------- */
+  --color-stroke-white: var(--color-white);
+  --color-stroke-soft: var(--color-gray-mist);
+  --color-stroke-medium: var(--color-stroke-light);
+  --color-stroke-base: var(--color-gray-slate);
+  --color-stroke-subtle: var(--color-stroke-light);
+  --color-stroke-default: var(--color-stroke-base);
+  --color-stroke-muted: var(--color-gray-slate);
+  --color-stroke-strong: var(--color-gray-smoke);
+
+  /* radius (theme → primitive) -------------------------------------------- */
+  --radius-theme-sm: var(--radius-sm);
+  --radius-theme-base: var(--radius-base);
+  --radius-theme-lg: var(--radius-lg);
+  --radius-theme-xl: var(--radius-xl);
+  --radius-theme-full: var(--radius-full);
+
+  /* border / border-width (theme → primitive) ----------------------------- */
+  --border-width-theme-0: var(--border-width-0);
+  --border-width-theme: var(--border-width);
+  --border-width-theme-2: var(--border-width-2);
+  --border-width-theme-4: var(--border-width-4);
+  --border-width-theme-8: var(--border-width-8);
+
+  /* font / tracking (theme → primitive) ----------------------------------- */
+  --tracking-theme-caption: var(--tracking-caption);
+  --tracking-theme-body-sm: var(--tracking-body-sm);
+  --tracking-theme-body: var(--tracking-body);
+  --tracking-theme-body-lg: var(--tracking-body-lg);
+  --tracking-theme-subheading: var(--tracking-subheading);
+  --tracking-theme-heading-sm: var(--tracking-heading-sm);
+  --tracking-theme-heading: var(--tracking-heading);
+  --tracking-theme-heading-lg: var(--tracking-heading-lg);
+  --tracking-theme-display: var(--tracking-display);
+
+  /* font / font-weight (theme → primitive) -------------------------------- */
+  --font-weight-theme-light: var(--font-weight-light);
+  --font-weight-theme-normal: var(--font-weight-normal);
+  --font-weight-theme-medium: var(--font-weight-medium);
+  --font-weight-theme-semibold: var(--font-weight-semibold);
+  --font-weight-theme-bold: var(--font-weight-bold);
+
+  /* font / font-family ---------------------------------------------------- */
+  --font-family-base: var(--font-sans);
+  --font-family-mono: var(--font-mono);
+  --font-family-serif: var(--font-serif);
+
+  /* font / font-size (theme → primitive) ---------------------------------- */
+  --text-theme-caption: var(--text-caption);
+  --text-theme-body-sm: var(--text-body-sm);
+  --text-theme-body: var(--text-body);
+  --text-theme-body-lg: var(--text-body-lg);
+  --text-theme-subheading: var(--text-subheading);
+  --text-theme-heading-sm: var(--text-heading-sm);
+  --text-theme-heading: var(--text-heading);
+  --text-theme-heading-lg: var(--text-heading-lg);
+  --text-theme-display: var(--text-display);
+
+  /* font / line-height (theme → primitive) -------------------------------- */
+  --leading-theme-1px: 1px;
+  --leading-theme-caption: var(--leading-caption);
+  --leading-theme-body-sm: var(--leading-body-sm);
+  --leading-theme-body: var(--leading-body);
+  --leading-theme-body-lg: var(--leading-body-lg);
+  --leading-theme-subheading: var(--leading-subheading);
+  --leading-theme-heading-sm: var(--leading-heading-sm);
+  --leading-theme-heading: var(--leading-heading);
+  --leading-theme-heading-lg: var(--leading-heading-lg);
+  --leading-theme-display: var(--leading-display);
+
+  /* layout (theme → primitive) -------------------------------------------- */
+  --layout-theme-xs: var(--layout-xs); /* 380 */
+  --layout-theme-sm: var(--breakpoint-sm);
+  --layout-theme-md: var(--breakpoint-md);
+  --layout-theme-lg: var(--breakpoint-lg);
+  --layout-theme-xl: var(--breakpoint-xl);
+  --layout-theme-2xl: var(--breakpoint-2xl);
+
+  /* shadow (Figma shadow-base · Meaning Marker popover) ------------------- */
+  --shadow-base:
+    0 1px 3px 0 rgb(29 41 61 / 0.1), 0 1px 2px -1px rgb(29 41 61 / 0.1);
+
+  /* max-width (theme → layout/container) ---------------------------------- */
+  --max-width-xs: var(--layout-xs);
+  --max-width-sm: var(--container-sm);
+  --max-width-md: var(--container-md);
+  --max-width-lg: var(--container-lg);
+  --max-width-xl: var(--container-xl);
+  --max-width-2xl: var(--container-2xl);
+  --max-width-3xl: var(--container-3xl);
+  --max-width-4xl: var(--container-4xl);
+  --max-width-5xl: var(--container-5xl);
+  --max-width-6xl: var(--container-6xl);
+  --max-width-7xl: var(--container-7xl);
+}

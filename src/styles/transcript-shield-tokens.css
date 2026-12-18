@@ -1,0 +1,80 @@
+@import "./transcript-shield-variables.css";
+
+:root {
+  --color-black: var(--color-starlight);
+  --color-white: var(--color-pure-white);
+
+  --font-sans: var(--font-arcadia);
+  --font-heading:
+    "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: Menlo, ui-monospace, monospace;
+
+  --spacing-1px: 1px;
+  --spacing-xxs: var(--spacing-4);
+  --spacing-xs: var(--spacing-8);
+  --spacing-s: var(--spacing-16);
+  --spacing-md: var(--spacing-24);
+  --spacing-l: var(--spacing-32);
+  --spacing-xl: var(--spacing-56);
+  --spacing-xxl: var(--spacing-72);
+
+  --sidebar-width: 290px;
+
+  --radius-sm: var(--radius-md);
+  --radius-base: var(--radius-lg);
+  --radius-lg: var(--radius-xl);
+  --radius-xl: var(--radius-3xl);
+  --radius-full: 9999px;
+
+  --border-width-0: 0;
+  --border-width: 1px;
+  --border-width-2: 2px;
+  --border-width-4: 4px;
+  --border-width-8: 8px;
+
+  --font-size-xs: var(--text-caption);
+  --font-size-sm: var(--text-body-sm);
+  --font-size-base: var(--text-body);
+  --font-size-lg: var(--text-subheading);
+  --font-size-xl: var(--text-heading-sm);
+  --font-size-2xl: 24px;
+
+  --font-weight-normal: var(--font-weight-regular);
+  --font-weight-medium: var(--font-weight-w420);
+  --font-weight-semibold: var(--font-weight-w480);
+  --font-weight-bold: var(--font-weight-w530);
+
+  --line-height-xs: 16px;
+  --line-height-sm: 20px;
+  --line-height-base: 24px;
+  --tracking-normal: 0;
+
+  --color-text-heading: var(--color-starlight);
+  --color-text-body: var(--color-silver);
+  --color-text-body-subtle: #70707d;
+  --color-text-danger: var(--color-mercury-blue);
+  --color-text-white: var(--color-pure-white);
+  --color-bg-white: var(--surface-surface);
+  --color-bg-light: var(--surface-interactive);
+  --color-bg-soft: var(--surface-abyss);
+  --color-bg-brand: var(--color-mercury-blue);
+  --color-bg-danger: var(--color-mercury-blue);
+  --color-bg-danger-soft: var(--color-ghost-blue-soft);
+  --color-turn-active-bg: var(--color-ghost-blue-soft);
+  --color-bg-success-soft: var(--color-ghost-blue-soft);
+  --color-border-success-subtle: var(--color-ghost-blue);
+  --color-text-success-strong: var(--color-mercury-blue-deep);
+  --color-stroke-base: var(--color-lead);
+  --color-stroke-medium: var(--color-lead);
+  --color-stroke-danger: var(--color-mercury-blue);
+  --color-border-brand-light: var(--color-mercury-blue);
+  --color-gray-100: var(--surface-interactive);
+  --color-gray-300: var(--color-lead);
+  --color-gray-400: #9090a0;
+  --color-gray-800: var(--color-starlight);
+  --color-gray-900: var(--color-starlight);
+  --color-red-50: var(--color-ghost-blue-soft);
+  --color-red-200: var(--color-ghost-blue);
+  --shadow-xs: none;
+}

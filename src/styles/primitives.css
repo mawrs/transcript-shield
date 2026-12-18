@@ -1,0 +1,208 @@
+/* =============================================================================
+ * PRIMITIVES · Transcript Shield (Figma)
+ * =============================================================================
+ * Raw scales only — no product semantics. See themes.css for semantic aliases.
+ * ============================================================================= */
+@theme {
+  /* Base ------------------------------------------------------------------ */
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+  /* color / primary (named Figma stops) ----------------------------------- */
+  --color-primary-periwinkle: #f5f5fa;
+  --color-primary-lilac: #d6d9fc;
+  --color-primary-indigo: #533afd;
+  --color-primary-violet: #4032c9;
+  --color-primary-deep-violet: #182659;
+
+  /* Numbered aliases → named stops (for existing utilities / themes) ------ */
+  --color-primary-50: var(--color-primary-periwinkle);
+  --color-primary-100: var(--color-primary-periwinkle);
+  --color-primary-200: var(--color-primary-periwinkle);
+  --color-primary-300: var(--color-primary-indigo);
+  --color-primary-400: var(--color-primary-indigo);
+  --color-primary-500: var(--color-primary-indigo);
+  --color-primary-600: var(--color-primary-violet);
+  --color-primary-700: var(--color-primary-violet);
+  --color-primary-800: var(--color-primary-deep-violet);
+  --color-primary-900: var(--color-primary-deep-violet);
+  --color-primary-950: var(--color-primary-deep-violet);
+
+  /* color / gray (named Figma stops) -------------------------------------- */
+  --color-gray-off-white: #fafbfc;
+  --color-gray-mist: #f2f6fa;
+  --color-gray-frost: #e5edf5;
+  --color-gray-smoke: #839bc8;
+  --color-gray-slate: #64748d;
+  --color-gray-midnight: #061b31;
+
+  /* Numbered aliases → named stops ---------------------------------------- */
+  --color-gray-50: var(--color-gray-mist);
+  --color-gray-100: var(--color-gray-mist);
+  --color-gray-200: var(--color-gray-frost);
+  --color-gray-300: var(--color-gray-frost);
+  --color-gray-400: var(--color-gray-smoke);
+  --color-gray-500: var(--color-gray-smoke);
+  --color-gray-600: var(--color-gray-slate);
+  --color-gray-700: var(--color-gray-slate);
+  --color-gray-800: var(--color-gray-midnight);
+  --color-gray-900: var(--color-gray-midnight);
+  --color-gray-950: var(--color-gray-midnight);
+
+  /* color / red ----------------------------------------------------------- */
+  --color-red-50: #fef9f9;
+  --color-red-100: #ffe2e2;
+  --color-red-200: #ffc9c9;
+  --color-red-300: #ffa2a2;
+  --color-red-400: #ff6467;
+  --color-red-500: #fb2c36;
+  --color-red-600: #e7000b;
+  --color-red-700: #c10007;
+  --color-red-800: #9f0712;
+  --color-red-900: #82181a;
+  --color-red-950: #460809;
+
+  /* color / yellow -------------------------------------------------------- */
+  --color-yellow-50: #fefdf6;
+  --color-yellow-100: #fef9c2;
+  --color-yellow-150: #fcd9bd;
+  --color-yellow-200: #fff085;
+  --color-yellow-300: #ffdf20;
+  --color-yellow-400: #fdc700;
+  --color-yellow-500: #f0b100;
+  --color-yellow-600: #d08700;
+  --color-yellow-700: #a65f00;
+  --color-yellow-800: #894b00;
+  --color-yellow-900: #733e0a;
+  --color-yellow-950: #432004;
+
+  /* color / green --------------------------------------------------------- */
+  --color-green-50: #f8fdf9;
+  --color-green-100: #dcfce7;
+  --color-green-200: #b9f8cf;
+  --color-green-300: #7bf1a8;
+  --color-green-400: #05df72;
+  --color-green-500: #00c950;
+  --color-green-600: #00a63e;
+  --color-green-700: #008236;
+  --color-green-800: #016630;
+  --color-green-900: #0d542b;
+  --color-green-950: #032e15;
+
+  /* color / blue (Meaning Marker highlight · Figma 2633:66355) ------------ */
+  --color-blue-50: #eef6ff;
+  --color-blue-600: #1447e6;
+
+  /* spacing --------------------------------------------------------------- */
+  --spacing-1px: 1px;
+  --spacing-xxs: 4px;
+  --spacing-xs: 8px;
+  --spacing-s: 16px;
+  --spacing-md: 24px;
+  --spacing-l: 32px;
+  --spacing-xl: 48px;
+  --spacing-xxl: 64px;
+  --spacing-xxxl: 96px;
+
+  /* container (px → rem @ 16px root) -------------------------------------- */
+  --container-xs: 20rem; /* 320 */
+  --container-sm: 24rem; /* 384 */
+  --container-md: 28rem; /* 448 */
+  --container-lg: 32rem; /* 512 */
+  --container-xl: 36rem; /* 576 */
+  --container-2xl: 42rem; /* 672 */
+  --container-3xl: 48rem; /* 768 */
+  --container-4xl: 56rem; /* 896 */
+  --container-5xl: 64rem; /* 1024 */
+  --container-6xl: 72rem; /* 1152 */
+  --container-7xl: 80rem; /* 1280 */
+
+  /* layout / breakpoint (referenced by Themes) ---------------------------- */
+  --layout-xs: 23.75rem; /* 380 */
+  --breakpoint-sm: 40rem; /* 640 */
+  --breakpoint-md: 48rem; /* 768 */
+  --breakpoint-lg: 64rem; /* 1024 */
+  --breakpoint-xl: 80rem; /* 1280 */
+  --breakpoint-2xl: 97.6875rem; /* 1563 */
+
+  /* radius ---------------------------------------------------------------- */
+  --radius-sm: 0.25rem; /* 4 */
+  --radius-base: 0.5rem; /* 8 */
+  --radius-lg: 1rem; /* 16 */
+  --radius-xl: 2rem; /* 32 */
+  --radius-full: 9999px;
+
+  /* border-width ---------------------------------------------------------- */
+  --border-width: 1px;
+  --border-width-0: 0;
+  --border-width-2: 2px;
+  --border-width-4: 4px;
+  --border-width-8: 8px;
+
+  /* font / family --------------------------------------------------------- */
+  --font-sans:
+    var(--font-inter), "Inter", ui-sans-serif, system-ui,
+    sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-serif:
+    var(--font-dm-serif), "DM Serif Text", ui-serif, Georgia, "Times New Roman",
+    serif;
+  --font-mono:
+    var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, monospace;
+
+  /* font / weight --------------------------------------------------------- */
+  --font-weight-light: 200;
+  --font-weight-normal: 400;
+  --font-weight-medium: 600;
+  --font-weight-semibold: 800;
+  --font-weight-bold: 1000;
+
+  /* font / size (Figma type roles, px → rem @ 16px root) ------------------
+   * These generate Tailwind font-size utilities: text-caption, text-body-sm,
+   * text-body, text-heading, etc. Never define matching --color-{same-name}
+   * tokens — that steals the utility for color. Use --color-text-* instead
+   * (text-text-primary, text-text-body, …).
+   * --------------------------------------------------------------------- */
+  --text-caption: 0.75rem; /* 12 */
+  --text-body-sm: 0.875rem; /* 14 */
+  --text-body: 1rem; /* 16 */
+  --text-body-lg: 1.25rem; /* 20 */
+  --text-subheading: 1.375rem; /* 22 */
+  --text-heading-sm: 1.625rem; /* 26 */
+  --text-heading: 2rem; /* 32 */
+  --text-heading-lg: 3rem; /* 48 */
+  --text-display: 3.5rem; /* 56 */
+
+  /* Tailwind-scale aliases → type roles ----------------------------------- */
+  --text-xs: var(--text-caption);
+  --text-sm: var(--text-body-sm);
+  --text-base: var(--text-body);
+  --text-lg: var(--text-body-lg);
+  --text-xl: var(--text-subheading);
+  --text-2xl: var(--text-heading-sm);
+  --text-3xl: var(--text-heading);
+  --text-4xl: var(--text-heading-lg);
+  --text-5xl: var(--text-display);
+
+  /* line-height (Figma px per type role) ---------------------------------- */
+  --leading-caption: 17.4px;
+  --leading-body-sm: 19.6px;
+  --leading-body: 19.2px;
+  --leading-body-lg: 28px;
+  --leading-subheading: 24.2px;
+  --leading-heading-sm: 29.12px;
+  --leading-heading: 35.2px;
+  --leading-heading-lg: 49.44px;
+  --leading-display: 57.68px;
+
+  /* tracking (Figma px per type role) ------------------------------------- */
+  --tracking-caption: -0.12px;
+  --tracking-body-sm: -0.14px;
+  --tracking-body: -0.16px;
+  --tracking-body-lg: -0.2px;
+  --tracking-subheading: -0.22px;
+  --tracking-heading-sm: -0.26px;
+  --tracking-heading: -0.64px;
+  --tracking-heading-lg: -0.96px;
+  --tracking-display: -1.4px;
+}
