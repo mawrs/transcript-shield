@@ -54,7 +54,7 @@ It's a standard Next.js app and deploys anywhere Next.js runs (Vercel, Netlify, 
 
 ## Customizing redaction, rules, and the dictionary
 
-See [docs/CUSTOMIZING.md](./docs/CUSTOMIZING.md) for how detection works and how to add PII types, tune name detection, write rules, change the starter dictionary, support new file formats, and rebrand.
+See [docs/CUSTOMIZING.md](./docs/CUSTOMIZING.md) for how detection works and how to add PII types, tune name detection, write rules, seed the starter dictionary, support new file formats, and rebrand.
 
 ## Known limitations
 

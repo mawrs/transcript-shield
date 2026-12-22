@@ -107,7 +107,7 @@ Edit `HEDGE_TERMS` and `FREQUENCY_TERMS` in `lib/transcript/rule-patterns.ts`.
 
 The dictionary fixes words that transcription commonly gets wrong: `heard` is what the transcript says, `term` is the correct spelling.
 
-- **Starter entries** for new users are in `WORKSPACE_DICTIONARY` in `lib/transcript/workspace-dictionary.ts`. Replace the sample entries with your own, or empty the array.
+- **Starter entries** for new users are in `WORKSPACE_DICTIONARY` in `lib/transcript/workspace-dictionary.ts`. The array ships empty; add your own entries to seed every new user.
 - **Global dictionary** (`/dictionary`) applies to Home. Each **study** has its own dictionary.
 - Matching is whole-word and case-insensitive (`spansFromDictionary` in `detect.ts`).
 

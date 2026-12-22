@@ -76,11 +76,11 @@ export function SetupSummaryRail({
           </p>
         </div>
       ) : (
-        <h2 className="text-subheading text-text-primary">Global rules</h2>
+        <h2 className="text-subheading text-text-primary">Home setup</h2>
       )}
       <nav
         className="gap-xs flex flex-col"
-        aria-label={studyId ? `${title} setup` : "Global rules"}
+        aria-label={studyId ? `${title} setup` : "Home setup"}
       >
         {items.map(({ label, description, href, count, icon: Icon }) => (
           <Link

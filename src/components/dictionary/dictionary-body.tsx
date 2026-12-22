@@ -1,7 +1,7 @@
 "use client";
 
 import { Pencil, Plus, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { TSButton } from "@/components/app/ts-button";
 import {
   loadWorkspaceDictionary,
@@ -41,11 +41,8 @@ export function DictionaryBody({
     entries: WorkspaceDictionaryEntry[],
   ) => Promise<void> | void;
 }) {
-  const [entries, setEntries] = useState(() =>
-    scopeMode === "global"
-      ? loadWorkspaceDictionary(accountId)
-      : loadStudyDictionary(accountId, projectId),
-  );
+  const [entries, setEntries] = useState<WorkspaceDictionaryEntry[]>([]);
+  const [loading, setLoading] = useState(true);
   const [adding, setAdding] = useState(false);
   const [heardDraft, setHeardDraft] = useState("");
   const [termDraft, setTermDraft] = useState("");
@@ -55,6 +52,22 @@ export function DictionaryBody({
   const [suggestionsLoaded, setSuggestionsLoaded] = useState(false);
   const [suggestionsBusy, setSuggestionsBusy] = useState(false);
   const [persisting, setPersisting] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      setEntries(
+        scopeMode === "global"
+          ? loadWorkspaceDictionary(accountId)
+          : loadStudyDictionary(accountId, projectId),
+      );
+      setLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [accountId, projectId, scopeMode]);
 
   const persist = async (
     next: WorkspaceDictionaryEntry[],
@@ -241,7 +254,7 @@ export function DictionaryBody({
                 variant="secondary"
                 size="sm"
                 onClick={() => void loadSuggestions()}
-                disabled={suggestionsBusy || persisting}
+                disabled={suggestionsBusy || persisting || loading}
               >
                 {suggestionsBusy
                   ? "Reviewing sources…"
@@ -257,7 +270,7 @@ export function DictionaryBody({
                 setEditingKey(null);
                 setAdding(true);
               }}
-              disabled={adding || persisting}
+              disabled={adding || persisting || loading}
             >
               Add new term
               <Plus className="size-3.5" strokeWidth={1.75} />
@@ -431,13 +444,19 @@ export function DictionaryBody({
           </section>
         ) : null}
 
-        {entries.length === 0 && !adding ? (
+        {loading ? (
+          <p className="text-body-sm text-text-secondary tracking-(--tracking-body-sm) leading-(--leading-body-sm) font-normal">
+            Loading dictionary…
+          </p>
+        ) : null}
+
+        {!loading && entries.length === 0 && !adding ? (
           <p className="text-body-sm text-text-secondary tracking-(--tracking-body-sm) leading-(--leading-body-sm) font-normal">
             No terms yet. Add a spelling to always correct.
           </p>
         ) : null}
 
-        {entries.length > 0 ? (
+        {!loading && entries.length > 0 ? (
           <ul className="border-stroke-light bg-background-white flex w-full flex-col overflow-visible rounded-md border">
             {entries.map((entry) => (
               <li

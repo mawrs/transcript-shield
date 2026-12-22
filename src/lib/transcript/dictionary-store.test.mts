@@ -53,6 +53,24 @@ test("materializes legacy Study inheritance but keeps cleared Studies empty", as
   Reflect.deleteProperty(globalThis, "localStorage");
 });
 
+test("starts new users with an empty global dictionary", async () => {
+  Object.defineProperty(globalThis, "window", {
+    configurable: true,
+    value: {},
+  });
+  Object.defineProperty(globalThis, "localStorage", {
+    configurable: true,
+    value: new MemoryStorage(),
+  });
+  const dictionary = await import("./dictionary-store.ts");
+
+  assert.deepEqual(dictionary.loadWorkspaceDictionary("account-2"), []);
+  assert.deepEqual(dictionary.resetWorkspaceDictionary("account-2"), []);
+
+  Reflect.deleteProperty(globalThis, "window");
+  Reflect.deleteProperty(globalThis, "localStorage");
+});
+
 test("reports failed dictionary writes", async () => {
   Object.defineProperty(globalThis, "window", {
     configurable: true,

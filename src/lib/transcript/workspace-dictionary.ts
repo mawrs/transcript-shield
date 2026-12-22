@@ -65,9 +65,4 @@ export function resolveStudyDictionary(
   ]);
 }
 
-export const WORKSPACE_DICTIONARY: WorkspaceDictionaryEntry[] = [
-  { term: "Plaid", heard: "played", enabled: true },
-  { term: "Stripe", heard: "strip", enabled: true },
-  { term: "Clearwater", heard: "clear water", enabled: true },
-  { term: "Transcript", heard: "trans script", enabled: true },
-];
+export const WORKSPACE_DICTIONARY: WorkspaceDictionaryEntry[] = [];
