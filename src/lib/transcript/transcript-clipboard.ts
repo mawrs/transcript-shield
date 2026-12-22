@@ -2,11 +2,13 @@ export type ClipboardCopyResult =
   | { ok: true; payloadSha256: string; text: string }
   | { ok: false; error: string };
 
-export async function sha256Hex(value: string): Promise<string | null> {
+export async function sha256Hex(
+  value: string | Uint8Array<ArrayBuffer>,
+): Promise<string | null> {
   if (typeof globalThis.crypto?.subtle?.digest !== "function") return null;
   const digest = await globalThis.crypto.subtle.digest(
     "SHA-256",
-    new TextEncoder().encode(value),
+    typeof value === "string" ? new TextEncoder().encode(value) : value,
   );
   return Array.from(new Uint8Array(digest), (byte) =>
     byte.toString(16).padStart(2, "0"),

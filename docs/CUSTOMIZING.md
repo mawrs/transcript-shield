@@ -117,7 +117,7 @@ Studies can hold reference documents (discussion guides, glossaries) on the Sour
 
 ## Supported file formats
 
-`lib/transcript/file-types.ts` lists accepted extensions: `.txt`, `.vtt`, `.srt`, `.json`, `.doc`, `.docx`. To support another format, add the extension there and teach `read-transcript-text.ts` and `parse-transcript.ts` to read it.
+`lib/transcript/file-types.ts` lists accepted extensions: `.txt`, `.vtt`, `.srt`, `.json`, `.docx`. To support another format, add the extension there and teach `read-transcript-text.ts` and `parse-transcript.ts` to read it.
 
 ## Where data is stored
 

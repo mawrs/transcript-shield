@@ -19,6 +19,7 @@ import {
   createProject,
   renameProject,
 } from "@/lib/transcript/project-store";
+import { buildSampleInterviewFile } from "@/lib/transcript/sample-interview";
 import { DeleteStudyDialog } from "./delete-study-dialog";
 import {
   deleteLibraryStudy,
@@ -34,6 +35,10 @@ import {
   type TranscriptLibraryItem,
 } from "./transcript-library-row";
 import { useLibraryData } from "./use-library-data";
+
+const UPLOAD_TYPES_LABEL = new Intl.ListFormat("en", {
+  type: "disjunction",
+}).format(UPLOAD_ACCEPT.split(","));
 
 const HOME_NOTICES: Record<string, string> = {
   "study-not-found": "That Study was not found. Nothing was changed.",
@@ -86,7 +91,7 @@ export function LibraryWorkspaceClient({
 
   const openFilePicker = () => fileInputRef.current?.click();
 
-  const importSelectedFiles = async (list: FileList | null) => {
+  const importFiles = async (list: ArrayLike<File> | null) => {
     if (!list?.length) return;
     setError(null);
     let lastSessionId: string | null = null;
@@ -193,10 +198,31 @@ export function LibraryWorkspaceClient({
                     New study
                   </TSButton>
                 ) : null}
-                <TSButton disabled={upload.busy} onClick={openFilePicker}>
-                  <Upload className="size-4" aria-hidden />
-                  {upload.busy ? "Importing…" : "New transcript"}
-                </TSButton>
+                <div className="group relative inline-flex">
+                  <TSButton
+                    disabled={upload.busy}
+                    onClick={openFilePicker}
+                    aria-describedby="upload-types-tooltip"
+                  >
+                    <Upload className="size-4" aria-hidden />
+                    {upload.busy ? "Importing…" : "New transcript"}
+                  </TSButton>
+                  {!upload.busy ? (
+                    <div
+                      id="upload-types-tooltip"
+                      role="tooltip"
+                      className="pointer-events-none absolute left-1/2 top-full z-30 mt-1.5 flex -translate-x-1/2 flex-col items-center opacity-0 transition-opacity group-hover:opacity-100 group-has-[:focus-visible]:opacity-100"
+                    >
+                      <div
+                        className="h-0 w-0 border-x-[7px] border-b-[8px] border-x-transparent border-b-[var(--color-background-dark,#061b31)]"
+                        aria-hidden
+                      />
+                      <div className="bg-background-dark text-text-white rounded-base px-xs py-xs text-caption leading-(--leading-body) tracking-(--tracking-caption) -mt-px whitespace-nowrap text-center font-normal">
+                        {UPLOAD_TYPES_LABEL}
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
               </div>
             </header>
 
@@ -309,13 +335,27 @@ export function LibraryWorkspaceClient({
                       ? "New uploads appear here until you move them into a Study."
                       : "Upload a transcript here to apply this Study’s Rules, Sources, and Dictionary."}
                   </p>
-                  <TSButton
-                    size="base"
-                    disabled={upload.busy}
-                    onClick={openFilePicker}
-                  >
-                    {upload.busy ? "Importing…" : "New transcript"}
-                  </TSButton>
+                  <div className="gap-xs flex flex-wrap justify-center">
+                    <TSButton
+                      size="base"
+                      disabled={upload.busy}
+                      onClick={openFilePicker}
+                    >
+                      {upload.busy ? "Importing…" : "New transcript"}
+                    </TSButton>
+                    {isHome ? (
+                      <TSButton
+                        variant="secondary"
+                        size="base"
+                        disabled={upload.busy}
+                        onClick={() =>
+                          void importFiles([buildSampleInterviewFile()])
+                        }
+                      >
+                        Try a sample interview
+                      </TSButton>
+                    ) : null}
+                  </div>
                 </div>
               )}
             </section>
@@ -338,7 +378,7 @@ export function LibraryWorkspaceClient({
         multiple
         className="hidden"
         onChange={(event) => {
-          void importSelectedFiles(event.target.files);
+          void importFiles(event.target.files);
         }}
       />
 

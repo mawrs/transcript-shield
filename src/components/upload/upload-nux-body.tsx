@@ -5,11 +5,7 @@ import { useRef, useState } from "react";
 import { TSButton } from "@/components/app/ts-button";
 import type { TranscriptUploadState } from "@/hooks/use-transcript-upload";
 import { UPLOAD_ACCEPT } from "@/lib/transcript/file-types";
-import {
-  PLAYGROUND_DEMO_SPEAKERS,
-  PLAYGROUND_DEMO_TITLE,
-  PLAYGROUND_DEMO_TURNS,
-} from "@/lib/transcript/playground-demo-data";
+import { buildSampleInterviewFile } from "@/lib/transcript/sample-interview";
 import { cn } from "@/lib/utils";
 
 type NuxStep = "intro" | "import";
@@ -25,19 +21,6 @@ function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
-
-function turnPlainText(turn: (typeof PLAYGROUND_DEMO_TURNS)[number]): string {
-  return turn.segs.map((seg) => ("v" in seg ? String(seg.v) : "")).join("");
-}
-
-function buildSampleInterviewFile(): File {
-  const body = PLAYGROUND_DEMO_TURNS.map((turn) => {
-    const speaker = PLAYGROUND_DEMO_SPEAKERS[turn.sp]?.label ?? turn.sp;
-    return `${speaker}: ${turnPlainText(turn)}`;
-  }).join("\n\n");
-  const content = `${PLAYGROUND_DEMO_TITLE}\n\n${body}\n`;
-  return new File([content], "sample-interview.txt", { type: "text/plain" });
 }
 
 export function UploadNuxBody({

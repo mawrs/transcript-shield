@@ -133,7 +133,7 @@ export async function processUploadedFile(
     return {
       ok: false,
       error:
-        "Unsupported file type. Upload a text transcript (.txt, .srt, .vtt, .json, .doc, or .docx).",
+        "Unsupported file type. Upload a text transcript (.txt, .srt, .vtt, .json, or .docx). Older .doc files need to be saved as .docx first.",
     };
   }
 

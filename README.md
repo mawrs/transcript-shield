@@ -4,6 +4,8 @@ Redact PII, fix speaker labels, and clean up interview transcripts — entirely 
 
 Transcript Shield is a local-first Next.js app. There is no backend, no database, and no account system. Transcripts, studies, rules, and dictionaries are stored in the browser (IndexedDB and `localStorage`) and never leave the device.
 
+![Reviewing a transcript with names, emails, and other PII redacted](./docs/images/review.png)
+
 ## Features
 
 - Import `.txt`, `.docx`, `.srt`, `.vtt`, and `.json` transcripts
@@ -11,13 +13,15 @@ Transcript Shield is a local-first Next.js app. There is no backend, no database
 - Speaker relabeling and filler-word cleanup
 - Studies to group transcripts, with per-study rules, sources, and dictionaries
 - Version history and audit trail
-- Export cleaned transcripts
+- Export to Word, plain text, SRT, CSV, or XML
 
 ## Getting started
 
-Requires Node.js 22+.
+Requires Node.js 22.6 or later.
 
 ```bash
+git clone https://github.com/mawrs/transcript-shield.git
+cd transcript-shield
 npm install
 npm run dev
 ```
@@ -25,6 +29,16 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000).
 
 No environment variables are required.
+
+## Try it in a minute
+
+1. On Home, click **Try a sample interview**. It's fictional and contains a name, emails, phone numbers, and a test card number.
+2. Everything detected is already redacted. Click any black label to see the original, reveal it, or change it.
+3. Highlight any other text to redact, replace, or remove it.
+4. Use the **Privacy**, **Dictionary**, and **Rules** tabs to check what's left.
+5. Click **Export** and pick a format. Export stays blocked while a sensitive identifier is visible.
+
+![Export dialog with the Word format selected](./docs/images/export.png)
 
 ## Scripts
 
@@ -48,9 +62,20 @@ src/
   styles/              Design tokens and themes
 ```
 
+See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for how the UI, state, and storage connect.
+
 ## Deploying
 
 It's a standard Next.js app and deploys anywhere Next.js runs (Vercel, Netlify, a Node server, Docker).
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmawrs%2Ftranscript-shield)
+
+With Docker:
+
+```bash
+docker build -t transcript-shield .
+docker run --rm -p 3000:3000 transcript-shield
+```
 
 ## Customizing redaction, rules, and the dictionary
 
@@ -76,6 +101,8 @@ This project intentionally ships without auth, billing, or a landing page so it 
 ## Status
 
 This project is provided as-is and is not actively maintained. Issues and pull requests may not be reviewed. Fork freely.
+
+Never post real transcripts in issues. See [SECURITY.md](./SECURITY.md) for how to report a problem safely, and [CHANGELOG.md](./CHANGELOG.md) for what's changed.
 
 ## License
 

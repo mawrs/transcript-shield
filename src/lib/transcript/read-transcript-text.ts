@@ -19,7 +19,7 @@ async function extractWordText(file: File): Promise<string> {
 export async function readTranscriptText(file: File): Promise<string> {
   const extension = extensionOf(file.name);
 
-  if (extension === "doc" || extension === "docx") {
+  if (extension === "docx") {
     return extractWordText(file);
   }
 

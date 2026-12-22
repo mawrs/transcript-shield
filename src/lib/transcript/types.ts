@@ -55,6 +55,17 @@ export type TurnSegment =
       manualGroup?: ManualCleanupGroup;
     };
 
+export type CleanupSegment = Exclude<TurnSegment, { t: "txt" }>;
+
+export type ToggleMap = Record<string, boolean>;
+
+export type CleanupToggles = {
+  fillers: ToggleMap;
+  meanings: ToggleMap;
+  pii: ToggleMap;
+  terms: ToggleMap;
+};
+
 export type TurnWord = { v: string; s: number; e: number };
 
 export interface ShieldTurn {
