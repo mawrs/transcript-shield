@@ -6,6 +6,7 @@ import {
   createExportFile,
   type TranscriptExportInput,
 } from "./transcript-export.ts";
+import { redactExportTitle } from "./export-title.ts";
 import { sha256Hex } from "./transcript-clipboard.ts";
 
 function exportInput(redacted = true): TranscriptExportInput {
@@ -83,6 +84,59 @@ test("every format is blocked while a hard identifier is visible", async () => {
   for (const format of ["docx", "txt", "srt", "csv", "xml"] as const) {
     await assert.rejects(
       createExportFile(format, exportInput(false)),
+      /hard identifier/,
+    );
+  }
+});
+
+test("titles keep ordinary words and lose identifiers", () => {
+  for (const [title, expected] of [
+    ["Customer Interview", "Customer Interview"],
+    ["Product Discovery", "Product Discovery"],
+    ["Team sync Tuesday", "Team sync Tuesday"],
+    ["Jane Smith", "[name]"],
+    ["Jane Smith Interview", "[name] Interview"],
+    ["Interview With Jane Smith", "Interview With [name]"],
+    ["Interview Jane", "Interview [name]"],
+    ["Interview with Jane Smith", "Interview with [name]"],
+    ["Call with jane@example.com", "Call with [email]"],
+    ["Follow up 555-010-0142", "Follow up [phone]"],
+  ]) {
+    assert.equal(redactExportTitle(title), expected);
+    assert.equal(redactExportTitle(expected), expected);
+  }
+});
+
+test("a title never blocks an export or leaks a name into the file", async () => {
+  for (const format of ["docx", "txt", "srt", "csv", "xml"] as const) {
+    const plain = await createExportFile(format, {
+      ...exportInput(),
+      docTitle: "Customer Interview",
+    });
+    assert.equal(plain.fileName, `customer-interview.${format}`);
+
+    const named = await createExportFile(format, {
+      ...exportInput(),
+      docTitle: "Jane Smith Interview",
+    });
+    assert.equal(named.fileName, `name-interview.${format}`);
+    const text =
+      typeof named.payload === "string"
+        ? named.payload
+        : (
+            await mammoth.extractRawText({ buffer: Buffer.from(named.payload) })
+          ).value;
+    assert.doesNotMatch(text, /Jane|Smith/);
+  }
+});
+
+test("a safe title doesn't hide identifiers in the transcript", async () => {
+  for (const format of ["docx", "txt", "srt", "csv", "xml"] as const) {
+    await assert.rejects(
+      createExportFile(format, {
+        ...exportInput(false),
+        docTitle: "Customer Interview",
+      }),
       /hard identifier/,
     );
   }

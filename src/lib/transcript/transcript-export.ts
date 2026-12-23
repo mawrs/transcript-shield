@@ -6,6 +6,7 @@ import {
   type ExportDownloadFormat,
   type XmlTranscriptMetadata,
 } from "./export.ts";
+import { redactExportTitle } from "./export-title.ts";
 import { sha256Hex } from "./transcript-clipboard.ts";
 import type { CleanupToggles, ShieldSpeaker, ShieldTurn } from "./types";
 
@@ -83,7 +84,8 @@ export function buildExportContent(
   format: ExportDownloadFormat,
   input: TranscriptExportInput,
 ): string {
-  const { turns, duration, docTitle, metadata } = input;
+  const { turns, duration, metadata } = input;
+  const docTitle = redactExportTitle(input.docTitle);
   const preparedTurns = prepareTurns(input);
 
   if (format === "xml") {
@@ -124,6 +126,24 @@ export function buildExportContent(
   return `${docTitle}\n${summaryLine(duration)}\n\n${body}`;
 }
 
+/** The title is left out because it's redacted separately, by redactExportTitle. */
+export function exportHasVisiblePii(
+  format: ExportDownloadFormat,
+  input: TranscriptExportInput,
+): boolean {
+  return buildExportContent(format, { ...input, docTitle: "" })
+    .split("\n")
+    .some((line) => detectedHardPiiCount(line) > 0);
+}
+
+function exportFileName(docTitle: string, format: ExportDownloadFormat) {
+  const base = redactExportTitle(docTitle)
+    .replace(/[[\]]/g, "")
+    .replace(/\s+/g, "-")
+    .toLowerCase();
+  return `${base}.${format}`;
+}
+
 function docxParagraph(text: string, runProperties = "", spacingAfter = 0) {
   return `<w:p><w:pPr><w:spacing w:after="${spacingAfter}"/></w:pPr><w:r><w:rPr>${runProperties}</w:rPr><w:t xml:space="preserve">${escapeXml(text)}</w:t></w:r></w:p>`;
 }
@@ -133,7 +153,11 @@ async function buildDocx(
 ): Promise<Uint8Array<ArrayBuffer>> {
   const { default: JSZip } = await import("jszip");
   const paragraphs = [
-    docxParagraph(input.docTitle, '<w:b/><w:sz w:val="32"/>', 60),
+    docxParagraph(
+      redactExportTitle(input.docTitle),
+      '<w:b/><w:sz w:val="32"/>',
+      60,
+    ),
     docxParagraph(summaryLine(input.duration), '<w:color w:val="64646E"/>', 240),
     ...prepareTurns(input).flatMap((item) => [
       docxParagraph(turnHeading(item), "<w:b/>"),
@@ -166,20 +190,21 @@ export async function createExportFile(
   format: ExportDownloadFormat,
   input: TranscriptExportInput,
 ): Promise<TranscriptExportFile> {
-  const content = buildExportContent(format, input);
-  // Checked per line so a title and the line below it can't read as one name.
-  if (content.split("\n").some((line) => detectedHardPiiCount(line) > 0)) {
+  if (exportHasVisiblePii(format, input)) {
     throw new Error(
       "Export blocked because the final rendered text contains a hard identifier.",
     );
   }
-  const payload = format === "docx" ? await buildDocx(input) : content;
+  const payload =
+    format === "docx"
+      ? await buildDocx(input)
+      : buildExportContent(format, input);
   const payloadSha256 = await sha256Hex(payload);
   if (!payloadSha256) {
     throw new Error("A secure audit fingerprint could not be created.");
   }
   return {
-    fileName: `${input.docTitle.replace(/\s+/g, "-").toLowerCase()}.${format}`,
+    fileName: exportFileName(input.docTitle, format),
     mimeType: MIME_TYPES[format],
     payload,
     payloadSha256,

@@ -45,6 +45,8 @@ Name detection is heuristic. Three lists in `detect.ts` control it:
 - `NAME_LEADING_WORDS`: words stripped from the front of a match, so "Hi John" redacts only "John".
 - `NON_PERSON_SUFFIXES`: if a match ends with one of these ("Inc", "Bank", "University"), it's treated as an organization.
 
+Transcript titles use the same detection when you export, but words in `TITLE_WORDS` (`export-title.ts`) are kept, so "Customer Interview" stays and "Jane Smith Interview" becomes "[name] Interview". Add your own common title words there.
+
 Single-word names ("John") are only caught after a leading word such as "Hi" or "Thanks". People can always redact anything else by highlighting it in the editor.
 
 ### Adding a new PII type

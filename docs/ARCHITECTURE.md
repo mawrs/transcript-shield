@@ -81,7 +81,9 @@ The working copy is saved on every change. Checkpoints are created on import, af
 `transcript-export.ts` builds the file from the cleaned text. Two checks run first:
 
 1. `export-guards.ts` blocks the export while a hard identifier is visible or a critical rule is unresolved.
-2. The final output is scanned again for hard identifiers.
+2. The final output, apart from the title, is scanned again for hard identifiers.
+
+The title can't be edited in the app, so `export-title.ts` redacts it in the file and the file name instead of blocking the export.
 
 Each export adds an audit event containing the SHA-256 of the exact file or copied text.
 

@@ -42,7 +42,6 @@ import {
 } from "@/lib/transcript/manual-cleanup";
 import {
   classifyPiiKind,
-  detectedHardPiiCount,
   piiPlaceholder,
   resolvePiiKind,
 } from "@/lib/transcript/detect";
@@ -63,6 +62,7 @@ import type { ExportDownloadFormat } from "@/lib/transcript/export";
 import {
   buildExportContent,
   createExportFile,
+  exportHasVisiblePii,
 } from "@/lib/transcript/transcript-export";
 import type {
   ManualCleanupTag,
@@ -1511,7 +1511,7 @@ const TranscriptEditor = forwardRef<
           }
 
           const exportMetadata = buildCurrentExportMeta();
-          const xml = buildExportContent("xml", {
+          const exportInput = {
             speakers,
             fillers,
             meanings,
@@ -1521,15 +1521,17 @@ const TranscriptEditor = forwardRef<
             duration,
             docTitle,
             metadata: exportMetadata,
-          });
-          if (detectedHardPiiCount(xml) > 0) {
+          };
+          if (exportHasVisiblePii("xml", exportInput)) {
             return {
               ok: false,
               error:
                 "Copy blocked because the final rendered text contains a hard identifier.",
             };
           }
-          const result = await copyTranscriptXml(xml);
+          const result = await copyTranscriptXml(
+            buildExportContent("xml", exportInput),
+          );
           if (result.ok) {
             try {
               await onClipboardExport?.({
